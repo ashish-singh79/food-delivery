@@ -20,42 +20,41 @@ const Loginpopup = ({ setShowlogin, setUser }) => {
       [name]: value,
     }));
   };
+const handlerSubmit = async (event) => {
+  event.preventDefault();
 
-  const handlerSubmit = async (event) => {
-    event.preventDefault();
-    const baseURL = import.meta.env.VITE_API_URL;  
-    try {
-      let url = "";
-  
+  const baseURL = import.meta.env.VITE_API_URL;
+
+  try {
+    let url = "";
+
     if (currState === "Sign Up") {
       url = `${baseURL}/api/auth/signup`;
-        // url = "https://food-delivery-7548.onrender.com";
     } else {
       url = `${baseURL}/api/auth/signin`;
-       // url = "https://food-delivery-7548.onrender.com";
     }
-      
 
-      const response = await axios.post(
-        url,
-        {
-          ...data,
-          role: "user",
-        },
-        {
-          withCredentials: true,
-        }
-      );
+    // ✅ payload should be OUTSIDE axios
+    const payload =
+      currState === "Sign Up"
+        ? { ...data, role: "user" }
+        : { email: data.email, password: data.password };
 
-      toast.success(response.data.message || "Success");
-      setUser(response.data.user || { email: data.email });
-      setShowlogin(false);
-    } catch (error) {
-      console.log(error);
-      toast.error(error.response?.data?.message || "Something went wrong");
-    }
-  };
+    // ✅ correct axios call
+    const response = await axios.post(url, payload, {
+      withCredentials: true,
+    });
 
+    toast.success(response.data.message || "Success");
+    setUser(response.data.user || { email: data.email });
+    setShowlogin(false);
+
+  } catch (error) {
+    console.log(error);
+    toast.error(error.response?.data?.message || "Something went wrong");
+  }
+};
+  
   return (
     <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50 backdrop-blur-sm">
       <form
