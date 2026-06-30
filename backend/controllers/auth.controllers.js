@@ -32,9 +32,18 @@ export const signUp = async (req, res) =>{
               maxAge: 7*24*60*60*1000,
               httpOnly: true
     }) 
-    return res.status(201).json(user)
-}catch (error){
-    return res.status(500).json(`sign up error ${error}`)
+    return res.status(201).json({
+  message: "User created successfully",
+  user: {
+    id: user._id,
+    fullName: user.fullName,
+    email: user.email,
+    role: user.role
+},
+});
+ }
+catch (error){
+    return res.status(500).json({message: `sign up error ${error}`})
   }
 }
 
@@ -57,9 +66,18 @@ export const signIn = async (req, res) =>{
               maxAge: 7*24*60*60*1000,
               httpOnly: true
     }) 
-    return res.status(202).json(user)
+    return res.status(202).json({
+  message: "Login successful",
+  user: {   
+    id: user._id,
+    fullName: user.fullName,
+    email: user.email,
+    role: user.role
+    },
+});
+    
 }catch (error){
-    return res.status(500).json(`sign in  error ${error}`)
+    return res.status(500).json({message: `sign in  error ${error}`})
   }
 }
 
@@ -68,6 +86,8 @@ export const signOut =  async (req, res) =>{
         res.clearCookie("token")
         return res.status(200).json({message: "log out successfully"})
     } catch (error) {
-        return res.status(500).json(`sign out error ${error}`)
+        return res.status(500).json({message: `sign out error ${error}`})
     }
 }
+
+
