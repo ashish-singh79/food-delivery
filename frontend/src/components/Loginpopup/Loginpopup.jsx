@@ -28,9 +28,11 @@ const Loginpopup = ({ setShowlogin, setUser }) => {
       let url = "";
 
       if (currState === "Sign Up") {
-        url = "http://localhost:8000/api/auth/signup";
+        // url = "http://localhost:8000/api/auth/signup";
+         url = "https://food-delivery-7548.onrender.com";
       } else {
-        url = "http://localhost:8000/api/auth/signin";
+        // url = "http://localhost:8000/api/auth/signin";
+        url = "https://food-delivery-7548.onrender.com";
       }
 
       const response = await axios.post(
