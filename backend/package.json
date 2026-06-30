@@ -4,8 +4,11 @@
   "type": "module",
   "description": "",
   "main": "index.js",
-  "scripts": {
-    "dev": "nodemon index.js"
+  
+    "scripts": {
+  "dev": "nodemon index.js",
+  "start": "node index.js"
+
   },
   "author": "food delivery",
   "license": "ISC",
