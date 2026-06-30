@@ -10,7 +10,7 @@ import Home from "./Pagings/Home/Home";
 import Cart from "./Pagings/Cart/Cart";
 import Placeorder from "./Pagings/Placeorder/Placeorder";
 
-import ScrollTop from "./components/Scrolltop";
+import ScrollTop from "./components/ScrollTop";
 import Ordersuccess from "./Pagings/OrderSuccess/Ordersuccess";
 
 
