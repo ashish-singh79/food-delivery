@@ -23,17 +23,18 @@ const Loginpopup = ({ setShowlogin, setUser }) => {
 
   const handlerSubmit = async (event) => {
     event.preventDefault();
-
+    const baseURL = import.meta.env.VITE_API_URL;  
     try {
       let url = "";
-
-      if (currState === "Sign Up") {
-        // url = "http://localhost:8000/api/auth/signup";
-         url = "https://food-delivery-7548.onrender.com";
-      } else {
-        // url = "http://localhost:8000/api/auth/signin";
-        url = "https://food-delivery-7548.onrender.com";
-      }
+  
+    if (currState === "Sign Up") {
+      url = `${baseURL}/api/auth/signup`;
+        // url = "https://food-delivery-7548.onrender.com";
+    } else {
+      url = `${baseURL}/api/auth/signin`;
+       // url = "https://food-delivery-7548.onrender.com";
+    }
+      
 
       const response = await axios.post(
         url,
