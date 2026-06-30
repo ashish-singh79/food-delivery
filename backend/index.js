@@ -10,7 +10,7 @@ import  cors from "cors"
 const app = express();
 const port = process.env.PORT || 5000;
 app.use(cors({                            //  connect data to frontend
-    origin: "http://localhost:5173",
+    origin: "*",
     credentials: true
 }))
 
@@ -18,7 +18,12 @@ app.use(express.json())  // convert data json format
 app.use(cookieParser()) // token pass easlly in cookies
 app.use("/api/auth", authRouter)
 
-app.listen(port, () => {
-   connectDB()
-    console.log(`Server is listening on port ${port}`);
+connectDB().then(() => {
+    app.listen(port, () => {
+        console.log(`Server is listening on port ${port}`);
+    });
 });
+// app.listen(port, () => {
+//    connectDB()
+//     console.log(`Server is listening on port ${port}`);
+// });
