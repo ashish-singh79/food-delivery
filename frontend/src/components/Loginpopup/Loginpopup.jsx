@@ -48,7 +48,7 @@ console.log("LOGIN URL =", `${baseURL}/api/auth/signin`);
     });
 
     toast.success(response.data.message || "Success");
-    setUser(response.data.user || { email: data.email });
+    setUser(response.data.user);
     setShowlogin(false);
 
   } catch (error) {
