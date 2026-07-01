@@ -24,7 +24,9 @@ const handlerSubmit = async (event) => {
   event.preventDefault();
 
   const baseURL = import.meta.env.VITE_API_URL;
-   console.log("API URL:", baseURL);
+   console.log("BASE URL =", baseURL);
+console.log("TYPE =", typeof baseURL);
+console.log("LOGIN URL =", `${baseURL}/api/auth/signin`);
   try {
     let url = "";
 
