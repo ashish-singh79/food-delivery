@@ -22,12 +22,12 @@ const Loginpopup = ({ setShowlogin, setUser }) => {
   };
 const handlerSubmit = async (event) => {
   event.preventDefault();
-
+  console.log("VITE_API_URL =", import.meta.env.VITE_API_URL);
   const baseURL = import.meta.env.VITE_API_URL;
    console.log("BASE URL =", baseURL);
 console.log("TYPE =", typeof baseURL);
 console.log("LOGIN URL =", `${baseURL}/api/auth/signin`);
-console.log("VITE_API_URL =", import.meta.env.VITE_API_URL);
+
   try {
     let url = "";
 
