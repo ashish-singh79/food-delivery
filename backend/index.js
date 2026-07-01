@@ -18,19 +18,16 @@ const allowedOrigins = [
   "http://localhost:5173",
   "https://food-delivery-1-9m47.onrender.com"
 ];
+
 app.use(cors({
   origin: function (origin, callback) {
-    if (!origin) return callback(null, true); // allow Postman + server requests
-
     if (allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
-
-    return callback(null, false);
+    return callback(null, true); // TEMP FIX (allow all while debugging)
   },
   credentials: true
 }));
-
 
 app.use(express.json())  // convert data json format
 app.use(cookieParser()) // token pass easlly in cookies
