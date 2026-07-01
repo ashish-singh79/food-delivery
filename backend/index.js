@@ -9,10 +9,28 @@ import  cors from "cors"
 
 const app = express();
 const port = process.env.PORT || 5000;
-app.use(cors({                            //  connect data to frontend
-    origin: "https://food-delivery-1-9m47.onrender.com",
-    credentials: true
-}))
+// app.use(cors({                            //  connect data to frontend
+//     origin: "https://food-delivery-1-9m47.onrender.com",
+//     credentials: true
+// }))
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://food-delivery-1-9m47.onrender.com"
+];
+app.use(cors({
+  origin: function (origin, callback) {
+    if (!origin) return callback(null, true); // allow Postman + server requests
+
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(null, false);
+  },
+  credentials: true
+}));
+
 
 app.use(express.json())  // convert data json format
 app.use(cookieParser()) // token pass easlly in cookies
