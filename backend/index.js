@@ -18,6 +18,9 @@ app.use(express.json())  // convert data json format
 app.use(cookieParser()) // token pass easlly in cookies
 app.use("/api/auth", authRouter)
 
+app.get("/", (req, res) => {
+  res.send("Backend is running successfully!");
+});
 connectDB().then(() => {
     app.listen(port, () => {
         console.log(`Server is listening on port ${port}`);

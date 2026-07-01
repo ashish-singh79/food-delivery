@@ -27,9 +27,9 @@ export const signUp = async (req, res) =>{
         })
           const token = await  genToken(user._id)
           res.cookie("token",token,{
-              secure: false,
-              sameSite: "strict",
-              maxAge: 7*24*60*60*1000,
+              secure: true,
+              sameSite: "none",
+              maxAge: 30*24*60*60*1000,
               httpOnly: true
     }) 
     return res.status(201).json({
@@ -61,9 +61,9 @@ export const signIn = async (req, res) =>{
           }
           const token = await  genToken(user._id)
           res.cookie("token",token,{
-              secure: false,
-              sameSite: "strict",
-              maxAge: 7*24*60*60*1000,
+              secure: true,
+              sameSite: "none",
+              maxAge: 30*24*60*60*1000,
               httpOnly: true
     }) 
     return res.status(202).json({
