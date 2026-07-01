@@ -24,7 +24,7 @@ const handlerSubmit = async (event) => {
   event.preventDefault();
 
   const baseURL = import.meta.env.VITE_API_URL;
-
+   console.log("API URL:", baseURL);
   try {
     let url = "";
 
