@@ -31,7 +31,7 @@ console.log("LOGIN URL =", `${baseURL}/api/auth/signin`);
     let url = "";
 
     if (currState === "Sign Up") {
-      url = `${baseURL}/api/auth/signup`;
+      url =`${baseURL}/api/auth/signup`;
     } else {
       url = `${baseURL}/api/auth/signin`;
     }
