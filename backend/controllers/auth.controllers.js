@@ -22,7 +22,6 @@ export const signUp = async (req, res) =>{
             fullName,
             email,
             role,
-            mobile_no,
             password: hashepassword
         })
           const token = await  genToken(user._id)
@@ -48,7 +47,8 @@ catch (error){
 }
 
 
-export const signIn = async (req, res) =>{      
+export const signIn = async (req, res) =>{  
+  console.log("LOGIN BODY:", req.body);    
     try {
        const {email,password}  = req.body
        const user = await User.findOne({email})
