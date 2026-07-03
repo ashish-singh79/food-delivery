@@ -1,6 +1,6 @@
 
 
-import orderModel from "../models/ordermodel.js";
+import orderModel from "../models/Ordermodel.js";
 import userModel from "../models/user.model.js";
 import Razorpay from "razorpay";
 import crypto from "crypto";
