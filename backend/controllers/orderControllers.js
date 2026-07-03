@@ -67,7 +67,7 @@ console.log("AMOUNT VALUE:", amount);
         userId: userId.toString(),
       },
     };
-
+     console.log("FINAL AMOUNT (paise):", options.amount);
     console.log("RAZORPAY OPTIONS:", options);
 
     let razorpayOrder;
@@ -75,12 +75,20 @@ console.log("AMOUNT VALUE:", amount);
     try {
       razorpayOrder = await razorpay.orders.create(options);
     } catch (err) {
-      console.log("RAZORPAY FULL ERROR:", err);
+      console.log(" FULL RAZORPAY ERROR OBJECT:", err);
+      console.log(" err.message:", err?.message);
+      console.log(" err.statusCode:", err?.statusCode);
+      console.log(" err.error:", err?.error);
+      console.log(" err.description:", err?.description);
+      console.log(" err.field:", err?.field);
+      console.log(" err.code:", err?.code);
+      console.log(" JSON:", JSON.stringify(err, null, 2));
 
       return res.status(500).json({
         success: false,
         message: "Razorpay order creation failed",
-        error: err?.message || "Unknown Razorpay error",
+          error: err?.description || err?.message || "Unknown Razorpay error",
+        
       });
     }
 
