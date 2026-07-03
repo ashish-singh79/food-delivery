@@ -1,50 +1,51 @@
+import "./config/env.js";
 import express from "express";
-import dotenv from "dotenv";
-dotenv.config();
 import connectDB from "./config/db.js";
 import cookieParser from "cookie-parser";
-import authRouter from "./routes/auth.routes.js";
-import  cors from "cors"                 
+import cors from "cors";
 
+import authRouter from "./routes/auth.routes.js";
+import orderRouter from "./routes/orderRoute.js";
 
 const app = express();
 const port = process.env.PORT || 5000;
-// app.use(cors({                            //  connect data to frontend
-//     origin: "https://food-delivery-1-9m47.onrender.com",
-//     credentials: true
-// }))
 
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://food-delivery-1-9m47.onrender.com"
+  "https://food-delivery-1-9m47.onrender.com",
 ];
 
-app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin) return callback(null, true);
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin) return callback(null, true);
 
-    if (allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    }
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
 
-    return callback(new Error("Not allowed by CORS"));
-  },
-  credentials: true
-}));
+      return callback(new Error("Not allowed by CORS"));
+    },
+    credentials: true,
+  })
+);
 
-app.use(express.json())  // convert data json format
-app.use(cookieParser()) // token pass easlly in cookies
-app.use("/api/auth", authRouter)
+app.use(express.json());
+app.use(cookieParser());
+
+app.use("/api/auth", authRouter);
+app.use("/api/order", orderRouter);
 
 app.get("/", (req, res) => {
   res.send("Backend is running successfully!");
 });
-connectDB().then(() => {
+
+connectDB()
+  .then(() => {
     app.listen(port, () => {
-        console.log(`Server is listening on port ${port}`);
+      console.log(`Server is listening on port ${port}`);
     });
-});
-// app.listen(port, () => {
-//    connectDB()
-//     console.log(`Server is listening on port ${port}`);
-// });
+  })
+  .catch((error) => {
+    console.log("DB connection failed:", error);
+  });
