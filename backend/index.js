@@ -1,4 +1,6 @@
-import "./config/env.js";
+import dotenv from "dotenv";
+dotenv.config();
+console.log("KEY:", process.env.RAZORPAY_KEY_ID);
 import express from "express";
 import connectDB from "./config/db.js";
 import cookieParser from "cookie-parser";
@@ -6,6 +8,7 @@ import cors from "cors";
 
 import authRouter from "./routes/auth.routes.js";
 import orderRouter from "./routes/orderRoute.js";
+
 
 const app = express();
 const port = process.env.PORT || 5000;
