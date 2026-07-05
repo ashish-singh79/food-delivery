@@ -98,6 +98,7 @@ console.log("AMOUNT VALUE:", amount);
       orderId: savedOrder._id,
       razorpayOrder,
       key: process.env.RAZORPAY_KEY_ID,
+      userId,
     });
 
   } catch (error) {
