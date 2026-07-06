@@ -1,134 +1,3 @@
-// import User from "../models/user.model.js";
-// import bcrypt from "bcryptjs";
-// import genToken from "../utills/token.js";
-
-// // SIGN UP
-// export const signUp = async (req, res) => {
-//   try {
-//     const { fullName, email, password, role } = req.body;
-
-//     let user = await User.findOne({ email });
-//     if (user) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "User already exists",
-//       });
-//     }
-
-//     if (!password || password.length < 6) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Password must be at least 6 characters.",
-//       });
-//     }
-
-//     const hashedPassword = await bcrypt.hash(password, 10);
-
-//     user = await User.create({
-//       fullName,
-//       email,
-//       role,
-//       password: hashedPassword,
-//     });
-
-//     const token = await genToken(user._id);
-
-//     res.cookie("token", token, {
-//       secure: true,
-//       sameSite: "none",
-//       maxAge: 30 * 24 * 60 * 60 * 1000,
-//       httpOnly: true,
-//     });
-
-//     return res.status(201).json({
-//       success: true,
-//       message: "User created successfully",
-//       token,
-//       user: {
-//         id: user._id,
-//         fullName: user.fullName,
-//         email: user.email,
-//         role: user.role,
-//       },
-//     });
-//   } catch (error) {
-//     console.log("SIGNUP ERROR:", error);
-//     return res.status(500).json({
-//       success: false,
-//       message: `Sign up error: ${error.message}`,
-//     });
-//   }
-// };
-
-// // SIGN IN
-// export const signIn = async (req, res) => {
-//   console.log("LOGIN BODY:", req.body);
-
-//   try {
-//     const { email, password } = req.body;
-
-//     const user = await User.findOne({ email });
-//     if (!user) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "User does not exist",
-//       });
-//     }
-
-//     const isMatch = await bcrypt.compare(password, user.password);
-//     if (!isMatch) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Incorrect password",
-//       });
-//     }
-
-//     const token = await genToken(user._id);
-
-//     res.cookie("token", token, {
-//       secure: true,
-//       sameSite: "none",
-//       maxAge: 30 * 24 * 60 * 60 * 1000,
-//       httpOnly: true,
-//     });
-
-//     return res.status(200).json({
-//       success: true,
-//       message: "Login successful",
-//       token,
-//       user: {
-//         id: user._id,
-//         fullName: user.fullName,
-//         email: user.email,
-//         role: user.role,
-//       },
-//     });
-//   } catch (error) {
-//     console.log("SIGNIN ERROR:", error);
-//     return res.status(500).json({
-//       success: false,
-//       message: `Sign in error: ${error.message}`,
-//     });
-//   }
-// };
-
-// // SIGN OUT
-// export const signOut = async (req, res) => {
-//   try {
-//     res.clearCookie("token");
-//     return res.status(200).json({
-//       success: true,
-//       message: "Log out successfully",
-//     });
-//   } catch (error) {
-//     return res.status(500).json({
-//       success: false,
-//       message: `Sign out error: ${error.message}`,
-//     });
-//   }
-// };
-
-
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
 import genToken from "../utills/token.js";
@@ -159,7 +28,9 @@ export const signUp = async (req, res) => {
       email,
       role,
       password: hashedPassword,
-    });
+      mobile_no,
+      },
+    );
 
     const token = await genToken(user._id);
 
@@ -179,6 +50,7 @@ export const signUp = async (req, res) => {
         fullName: user.fullName,
         email: user.email,
         role: user.role,
+        mobile_no: user.mobile_no,
       },
     });
   } catch (error) {
@@ -228,6 +100,7 @@ export const signIn = async (req, res) => {
         fullName: user.fullName,
         email: user.email,
         role: user.role,
+        mobile_no: user.mobile_no,
       },
     });
   } catch (error) {

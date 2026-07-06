@@ -1,15 +1,8 @@
-
-
-
-
 import orderModel from "../models/Ordermodel.js";
 import userModel from "../models/user.model.js";
 import crypto from "crypto";
 import razorpay from "../config/razorpay.js";
 
-/* =========================
-   PLACE ORDER
-========================= */
 const placeOrder = async (req, res) => {
   try {
     const { items, amount, address } = req.body;
@@ -21,7 +14,6 @@ console.log("AMOUNT VALUE:", amount);
 
     console.log("REQ BODY:", req.body);
 
-    // ✅ validation
     if (!userId) {
       return res.status(401).json({
         success: false,
@@ -45,7 +37,6 @@ console.log("AMOUNT VALUE:", amount);
       });
     }
 
-    // ✅ save order in DB first
     const newOrder = new orderModel({
       userId,
       items,
@@ -57,7 +48,6 @@ console.log("AMOUNT VALUE:", amount);
 
     const savedOrder = await newOrder.save();
 
-    // ✅ Razorpay options
     const options = {
       amount: Math.round(cleanAmount * 100),
       currency: "INR",
@@ -75,14 +65,7 @@ console.log("AMOUNT VALUE:", amount);
     try {
       razorpayOrder = await razorpay.orders.create(options);
     } catch (err) {
-      console.log(" FULL RAZORPAY ERROR OBJECT:", err);
-      console.log(" err.message:", err?.message);
-      console.log(" err.statusCode:", err?.statusCode);
-      console.log(" err.error:", err?.error);
-      console.log(" err.description:", err?.description);
-      console.log(" err.field:", err?.field);
-      console.log(" err.code:", err?.code);
-      console.log(" JSON:", JSON.stringify(err, null, 2));
+        console.log("Razorpay Error:", err.message || err);
 
       return res.status(500).json({
         success: false,
@@ -112,9 +95,6 @@ console.log("AMOUNT VALUE:", amount);
   }
 };
 
-/* =========================
-   VERIFY ORDER
-========================= */
 const verifyOrder = async (req, res) => {
   try {
     const {
@@ -178,9 +158,6 @@ const verifyOrder = async (req, res) => {
   }
 };
 
-/* =========================
-   USER ORDERS
-========================= */
 const userOrders = async (req, res) => {
   try {
     const orders = await orderModel.find({ userId: req.body.userId });
@@ -201,9 +178,6 @@ const userOrders = async (req, res) => {
   }
 };
 
-/* =========================
-   LIST ORDERS
-========================= */
 const listOrders = async (req, res) => {
   try {
     const orders = await orderModel.find({});
@@ -224,9 +198,6 @@ const listOrders = async (req, res) => {
   }
 };
 
-/* =========================
-   UPDATE STATUS
-========================= */
 const updateStatus = async (req, res) => {
   try {
     await orderModel.findByIdAndUpdate(req.body.orderId, {

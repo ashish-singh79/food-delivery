@@ -1,26 +1,26 @@
-
 import React from "react";
 import { menu_list } from "../../assets/assets";
 
 const Exploremenu = ({ category, setCategory }) => {
   return (
-    <div id="explore-menu" className="flex flex-col gap-5">
-
+    <div
+      id="explore-menu"
+      className="flex flex-col gap-5 text-gray-700 dark:text-white"
+    >
       {/* Title */}
-      <h1 className="text-3xl font-medium text-[#262626]">
-        Explore our menu
+      <h1 className="text-3xl font-medium">
+      
       </h1>
 
       {/* Text */}
-      <p className="max-w-full md:max-w-[60%] text-[#808080] text-sm md:text-base">
+      <p className="max-w-full md:max-w-[60%] text-gray-800 dark:text-gray-500 text-sm md:text-base">
         Choose from a diverse menu featuring a delectable array of dishes. Our
         mission is to satisfy your cravings and elevate your dining experience
         one delicious meal at a time.
       </p>
 
       {/* Menu list */}
-      <div className="flex items-center gap-6 overflow-x-auto scrollbar-hide py-4">
-
+      <div className="flex items-center gap-12 overflow-x-auto scrollbar-hide py-4">
         {menu_list.map((item, index) => (
           <div
             key={index}
@@ -31,7 +31,6 @@ const Exploremenu = ({ category, setCategory }) => {
             }
             className="flex flex-col items-center text-center cursor-pointer"
           >
-
             {/* Image */}
             <img
               src={item.menu_image}
@@ -44,7 +43,7 @@ const Exploremenu = ({ category, setCategory }) => {
             />
 
             {/* Text */}
-            <p className="mt-2 text-[#747474] text-[14px] md:text-[max(1.7vw,16px)]">
+            <p className="mt-2 text-sm md:text-[max(1.7vw,16px)] text-gray-700 dark:text-gray-200">
               {item.menu_name}
             </p>
           </div>

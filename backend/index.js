@@ -1,8 +1,5 @@
 import dotenv from "dotenv";
 dotenv.config();
-console.log("KEY:", process.env.RAZORPAY_KEY_ID);
-
-console.log("SECRET:", process.env.RAZORPAY_KEY_SECRET);
 import express from "express";
 import connectDB from "./config/db.js";
 import cookieParser from "cookie-parser";
