@@ -87,7 +87,7 @@ const Navbar = ({
   return (
     <nav className="sticky top-0 z-50 w-full bg-white dark:bg-slate-900 shadow-md">
       <div className="flex h-20 w-full items-center justify-between px-6 lg:px-10">
-        {/* LOGO */}
+      
         <Link to="/">
           <img
             src={assets.logo}
@@ -96,7 +96,7 @@ const Navbar = ({
           />
         </Link>
 
-        {/* DESKTOP MENU */}
+        
         <ul className="hidden lg:flex items-center gap-8 font-medium text-gray-700 dark:text-gray-200">
           <Link
             to="/"
@@ -133,7 +133,7 @@ const Navbar = ({
           </a>
         </ul>
 
-        {/* DESKTOP RIGHT */}
+       
         <div className="hidden lg:flex items-center gap-5">
           <input
             type="text"
@@ -146,7 +146,7 @@ const Navbar = ({
 
           <Togglebtn darkMode={darkMode} setDarkMode={setDarkMode} />
 
-          {/* CART */}
+        
           <div className="relative">
             <Link to="/cart">
               <img src={assets.basket_icon} alt="cart" className="w-7" />
@@ -157,7 +157,7 @@ const Navbar = ({
             )}
           </div>
 
-          {/* USER / SIGN IN */}
+          
           {user?.fullName ? (
             <div className="relative" ref={profileRef}>
               <div
@@ -217,7 +217,7 @@ const Navbar = ({
           )}
         </div>
 
-        {/* MOBILE RIGHT */}
+       
         <div className="flex items-center gap-4 lg:hidden">
           <Togglebtn darkMode={darkMode} setDarkMode={setDarkMode} />
 
@@ -235,10 +235,9 @@ const Navbar = ({
         </div>
       </div>
 
-      {/* MOBILE MENU */}
       {mobileMenu && (
         <>
-          {/* overlay */}
+          
           <div
             className="fixed inset-0 bg-black/40 lg:hidden z-40"
             onClick={() => {
@@ -247,7 +246,7 @@ const Navbar = ({
             }}
           />
 
-          {/* menu */}
+         
           <div className="absolute top-20 left-0 w-full bg-white dark:bg-slate-900 shadow-lg lg:hidden z-50">
             <div className="flex flex-col p-6 gap-5">
               <input
@@ -301,7 +300,7 @@ const Navbar = ({
                 Contact Us
               </a>
 
-              {/* USER / SIGN IN IN MOBILE */}
+
               {user?.fullName ? (
                 <div className="relative">
                   <div
