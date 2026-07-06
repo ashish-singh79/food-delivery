@@ -70,11 +70,6 @@ const Navbar = ({
         toast.error(response.data.message || "Logout failed");
       }
     } catch (error) {
-      console.log("LOGOUT ERROR FULL:", error);
-      console.log("LOGOUT ERROR RESPONSE:", error.response);
-      console.log("LOGOUT ERROR DATA:", error.response?.data);
-      console.log("LOGOUT ERROR STATUS:", error.response?.status);
-
       toast.error(error.response?.data?.message || "Logout failed");
     }
   };
