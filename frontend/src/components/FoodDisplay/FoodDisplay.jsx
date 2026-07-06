@@ -22,7 +22,7 @@ const FoodDisplay = ({ category = "All", search = "" }) => {
     return matchesCategory && matchesSearch;
   });
 
-  // Auto Scroll When Searching
+  
   useEffect(() => {
     if (searchText && sectionRef.current) {
       sectionRef.current.scrollIntoView({
@@ -39,7 +39,7 @@ const FoodDisplay = ({ category = "All", search = "" }) => {
       className="mx-4 my-8 md:mx-8 lg:mx-12"
     >
       <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-        Top dishes near you
+        
       </h2>
       
       <div className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4"> 

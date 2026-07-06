@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { assets } from "../../assets/assets";
 import { StoreContext } from "../../Contest/storecontacts";
 import Togglebtn from "../Tooglebtn/Tooglebtn";
-import { HiMenu } from "react-icons/hi";
+import { HiMenu, HiX } from "react-icons/hi";
 import axios from "axios";
 import { toast } from "react-toastify";
 
@@ -14,10 +14,9 @@ const Navbar = ({
   resetFilters,
   darkMode,
   setDarkMode,
-  category,
 }) => {
   const [mobileMenu, setMobileMenu] = useState(false);
-  const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [showDesktopProfileMenu, setShowDesktopProfileMenu] = useState(false);
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -25,18 +24,17 @@ const Navbar = ({
 
   const { getTotalcartamount, user, setUser } = useContext(StoreContext);
 
-  // reset search + close menus on route change
   useEffect(() => {
     setSearch("");
     setMobileMenu(false);
-    setShowProfileMenu(false);
+    setShowDesktopProfileMenu(false);
   }, [location.pathname, setSearch]);
 
-  // close profile dropdown on outside click
+  
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (profileRef.current && !profileRef.current.contains(event.target)) {
-        setShowProfileMenu(false);
+        setShowDesktopProfileMenu(false);
       }
     };
 
@@ -56,14 +54,12 @@ const Navbar = ({
         { withCredentials: true }
       );
 
-      console.log("LOGOUT RESPONSE:", response.data);
-
       if (response.data.success) {
         setUser(null);
         localStorage.removeItem("user");
         localStorage.removeItem("token");
         setMobileMenu(false);
-        setShowProfileMenu(false);
+        setShowDesktopProfileMenu(false);
         toast.success(response.data.message || "Logout successful");
         navigate("/");
       } else {
@@ -87,7 +83,7 @@ const Navbar = ({
   return (
     <nav className="sticky top-0 z-50 w-full bg-white dark:bg-slate-900 shadow-md">
       <div className="flex h-20 w-full items-center justify-between px-6 lg:px-10">
-      
+       
         <Link to="/">
           <img
             src={assets.logo}
@@ -96,7 +92,7 @@ const Navbar = ({
           />
         </Link>
 
-        
+       
         <ul className="hidden lg:flex items-center gap-8 font-medium text-gray-700 dark:text-gray-200">
           <Link
             to="/"
@@ -133,12 +129,12 @@ const Navbar = ({
           </a>
         </ul>
 
-       
+  
         <div className="hidden lg:flex items-center gap-5">
           <input
             type="text"
             placeholder="Search food..."
-            value={search}
+            value={search || ""}
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={handleSearch}
             className="w-56 rounded-full border border-gray-300 px-5 py-2 outline-none focus:border-red-500"
@@ -157,11 +153,11 @@ const Navbar = ({
             )}
           </div>
 
-          
+       
           {user?.fullName ? (
             <div className="relative" ref={profileRef}>
               <div
-                onClick={() => setShowProfileMenu((prev) => !prev)}
+                onClick={() => setShowDesktopProfileMenu((prev) => !prev)}
                 className="flex items-center gap-2 cursor-pointer rounded-full border px-3 py-2 hover:shadow-md transition"
               >
                 <img
@@ -174,13 +170,13 @@ const Navbar = ({
                 </p>
               </div>
 
-              {showProfileMenu && (
+              {showDesktopProfileMenu && (
                 <div className="absolute right-0 mt-2 w-44 rounded-lg bg-white shadow-lg border dark:bg-slate-800 z-50">
                   <ul className="py-2 text-sm text-gray-700 dark:text-gray-200">
                     <li
                       onClick={() => {
                         navigate("/myorders");
-                        setShowProfileMenu(false);
+                        setShowDesktopProfileMenu(false);
                       }}
                       className="px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer"
                     >
@@ -190,7 +186,7 @@ const Navbar = ({
                     <li
                       onClick={() => {
                         navigate("/profile");
-                        setShowProfileMenu(false);
+                        setShowDesktopProfileMenu(false);
                       }}
                       className="px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer"
                     >
@@ -198,8 +194,8 @@ const Navbar = ({
                     </li>
 
                     <li
-                      className="px-4 py-2 hover:bg-red-100 dark:hover:bg-red-900 cursor-pointer text-red-500"
                       onClick={handleLogout}
+                      className="px-4 py-2 hover:bg-red-100 dark:hover:bg-red-900 cursor-pointer text-red-500"
                     >
                       Logout
                     </li>
@@ -228,31 +224,30 @@ const Navbar = ({
             )}
           </Link>
 
-          <button onClick={() => setMobileMenu(true)}>
-            <HiMenu size={30} color="black" />
-          
+          <button onClick={() => setMobileMenu((prev) => !prev)}>
+            {mobileMenu ? (
+              <HiX size={30} className="text-black dark:text-white" />
+            ) : (
+              <HiMenu size={30} className="text-black dark:text-white" />
+            )}
           </button>
         </div>
       </div>
 
+     
       {mobileMenu && (
         <>
-          
           <div
             className="fixed inset-0 bg-black/40 lg:hidden z-40"
-            onClick={() => {
-              setMobileMenu(false);
-              setShowProfileMenu(false);
-            }}
+            onClick={() => setMobileMenu(false)}
           />
 
-         
           <div className="absolute top-20 left-0 w-full bg-white dark:bg-slate-900 shadow-lg lg:hidden z-50">
             <div className="flex flex-col p-6 gap-5">
               <input
                 type="text"
                 placeholder="Search food..."
-                value={search}
+                value={search || ""}
                 onChange={(e) => setSearch(e.target.value)}
                 onKeyDown={handleSearch}
                 className="w-full rounded-full border px-5 py-2"
@@ -261,8 +256,8 @@ const Navbar = ({
               <Link
                 to="/"
                 onClick={() => {
+                  resetFilters();
                   setMobileMenu(false);
-                  setShowProfileMenu(false);
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
               >
@@ -274,7 +269,6 @@ const Navbar = ({
                 onClick={() => {
                   resetFilters();
                   setMobileMenu(false);
-                  setShowProfileMenu(false);
                 }}
               >
                 Menu
@@ -282,79 +276,65 @@ const Navbar = ({
 
               <a
                 href="#app-download"
-                onClick={() => {
-                  setMobileMenu(false);
-                  setShowProfileMenu(false);
-                }}
+                onClick={() => setMobileMenu(false)}
               >
                 Mobile App
               </a>
 
               <a
                 href="#footer"
-                onClick={() => {
-                  setMobileMenu(false);
-                  setShowProfileMenu(false);
-                }}
+                onClick={() => setMobileMenu(false)}
               >
                 Contact Us
               </a>
 
 
               {user?.fullName ? (
-                <div className="relative">
-                  <div
-                    onClick={() => setShowProfileMenu((prev) => !prev)}
-                    className="flex items-center gap-2 cursor-pointer rounded-full border px-3 py-2 hover:shadow-md transition"
-                  >
+                <div className="border-t pt-4 flex flex-col gap-3">
+                  <div className="flex items-center gap-3">
                     <img
                       src={assets.profile_icon}
                       alt="profile"
-                      className="w-8 h-8 rounded-full"
+                      className="w-9 h-9 rounded-full"
                     />
                     <p className="font-medium text-gray-700 dark:text-white">
                       {user.fullName}
                     </p>
                   </div>
 
-                  {showProfileMenu && (
-                    <div className="mt-2 w-full rounded-lg bg-white shadow-lg border dark:bg-slate-800 z-50">
-                      <ul className="py-2 text-sm text-gray-700 dark:text-gray-200">
-                        <li
-                          onClick={() => {
-                            navigate("/myorders");
-                            setShowProfileMenu(false);
-                            setMobileMenu(false);
-                          }}
-                          className="px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer"
-                        >
-                          My Orders
-                        </li>
+                  <button
+                    onClick={() => {
+                      navigate("/myorders");
+                      setMobileMenu(false);
+                    }}
+                    className="text-left px-2 py-2 rounded hover:bg-gray-100 dark:hover:bg-slate-800"
+                  >
+                    My Orders
+                  </button>
 
-                        <li
-                          onClick={() =>{
-                            navigate("/profile");
-                            setMobileMenu(false);
-                            setShowProfileMenu(false);
-                          }}
-                          className="px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer"
-                        >
-                          Profile
-                        </li>
+                  <button
+                    onClick={() => {
+                      navigate("/profile");
+                      setMobileMenu(false);
+                    }}
+                    className="text-left px-2 py-2 rounded hover:bg-gray-100 dark:hover:bg-slate-800"
+                  >
+                    Profile
+                  </button>
 
-                        <li
-                          className="px-4 py-2 hover:bg-red-100 dark:hover:bg-red-900 cursor-pointer text-red-500"
-                          onClick={handleLogout}
-                        >
-                          Logout
-                        </li>
-                      </ul>
-                    </div>
-                  )}
+                  <button
+                    onClick={handleLogout}
+                    className="text-left px-2 py-2 rounded text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30"
+                  >
+                    Logout
+                  </button>
                 </div>
               ) : (
                 <button
-                  onClick={() => setShowlogin(true)}
+                  onClick={() => {
+                    setShowlogin(true);
+                    setMobileMenu(false);
+                  }}
                   className="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-full"
                 >
                   Sign In
@@ -369,4 +349,3 @@ const Navbar = ({
 };
 
 export default Navbar;
-

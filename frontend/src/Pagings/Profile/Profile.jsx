@@ -16,7 +16,7 @@ const Profile = () => {
     )
   }
      return (
-    <div className="min-h-[80vh] bg-white dark:bg-slate-900 py-7 px-12">
+    <div className="min-h-[80vh] bg-white dark:bg-slate-900 py-7 px-15">
       <div className="max-w-3xl mx-auto bg-white dark:bg-slate-500 rounded-2xl shadow-lg p-8">
         <h1 className="text-3xl font-bold mb-8 text-gray-800 dark:text-white">
           My Profile

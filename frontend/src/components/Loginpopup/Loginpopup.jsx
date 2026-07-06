@@ -51,13 +51,11 @@ const Loginpopup = ({ setShowlogin }) => {
       console.log("AUTH RESPONSE:", response.data);
 
       if (response.data.success) {
-        // ===== IMPORTANT FIX =====
-        // token ko localStorage me save karo
+       
         if (response.data.token) {
           localStorage.setItem("token", response.data.token);
         }
 
-        // user ko localStorage me save karo
         if (response.data.user) {
           localStorage.setItem("user", JSON.stringify(response.data.user));
           setUser(response.data.user);
@@ -138,16 +136,7 @@ const Loginpopup = ({ setShowlogin }) => {
             className="rounded-md border p-3"
           />
 
-          
-          <input
-            type="mobile.no"
-            name="phone"
-            placeholder="Phone Number"
-            value={data.phone}
-            onChange={onChangeHandler}
-            required
-            className="rounded-md border p-3"
-          />
+         
         </div>
 
         {/* Button */}

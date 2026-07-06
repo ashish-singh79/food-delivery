@@ -7,19 +7,14 @@ const Exploremenu = ({ category, setCategory }) => {
       id="explore-menu"
       className="flex flex-col gap-5 text-gray-700 dark:text-white"
     >
-      {/* Title */}
-      <h1 className="text-3xl font-medium">
-      
-      </h1>
 
-      {/* Text */}
       <p className="max-w-full md:max-w-[60%] text-gray-800 dark:text-gray-500 text-sm md:text-base">
         Choose from a diverse menu featuring a delectable array of dishes. Our
         mission is to satisfy your cravings and elevate your dining experience
         one delicious meal at a time.
       </p>
 
-      {/* Menu list */}
+     
       <div className="flex items-center gap-12 overflow-x-auto scrollbar-hide py-4">
         {menu_list.map((item, index) => (
           <div
@@ -31,7 +26,7 @@ const Exploremenu = ({ category, setCategory }) => {
             }
             className="flex flex-col items-center text-center cursor-pointer"
           >
-            {/* Image */}
+           
             <img
               src={item.menu_image}
               alt={item.menu_name}
@@ -43,7 +38,7 @@ const Exploremenu = ({ category, setCategory }) => {
             />
 
             {/* Text */}
-            <p className="mt-2 text-sm md:text-[max(1.7vw,16px)] text-gray-700 dark:text-gray-200">
+            <p className="mt-2 text-sm md:text-[max(1.7vw,16px)] text-gray-400 dark:text-gray-500">
               {item.menu_name}
             </p>
           </div>
