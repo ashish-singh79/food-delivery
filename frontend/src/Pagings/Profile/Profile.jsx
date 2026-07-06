@@ -37,16 +37,10 @@ const Profile = () => {
             </div>
           </div>
 
-          <div>
-            <label className="block text-sm text-gray-500 mb-1">Phone</label>
-            <div className="w-full rounded-lg border px-4 py-3 bg-gray-50 dark:bg-slate-700 dark:text-white">
-              {user.phone || "Not available"}
-            </div>
           </div>
 
           
           
-        </div>
       </div>
     </div>
   );
