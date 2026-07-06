@@ -234,7 +234,8 @@ const Navbar = ({
           </Link>
 
           <button onClick={() => setMobileMenu(true)}>
-            <HiMenu className="text-3xl text-gray-800 dark:text-white" />
+            <HiMenu size={30} color="black" />
+          
           </button>
         </div>
       </div>
@@ -374,3 +375,4 @@ const Navbar = ({
 };
 
 export default Navbar;
+
